@@ -115,13 +115,33 @@ Thấy widget đổi trạng thái là xong.
 
 Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy thư mục `.obsidian`, nên token không lên GitHub.
 
-## Bước 7 — Cloudflare R2: bucket + key
-1. Cloudflare dashboard → **R2 object storage** → **Create bucket** → tên `knowledge-images`.
-   (Lần đầu dùng R2 có thể phải thêm phương thức thanh toán; gói miễn phí vẫn áp dụng.)
-2. Vào bucket → **Settings → Public Development URL → Enable** → gõ `allow` → **Allow** → copy link `https://pub-….r2.dev`.
-3. R2 **Overview** → **Account Details → API Tokens → Manage → Create Account API token**:
-   Permissions **Object Read & Write**, chỉ bucket `knowledge-images` → **Create** →
-   copy **Access Key ID**, **Secret Access Key** (chỉ hiện 1 lần) và **Account ID**.
+## Bước 7 — Cloudflare R2: đăng ký, bucket, key
+**7.1 Đăng ký R2 (chỉ làm một lần)**
+1. Cloudflare dashboard → **R2 object storage** → trang **Add R2 subscription to my account**.
+2. Thêm phương thức thanh toán (thẻ) → bấm **Add R2 subscription to my account**.
+   - Trang ghi **Total Due Now: $0.00**; chỉ bị tính tiền khi vượt mức miễn phí mỗi tháng
+     (10 GB lưu trữ, 1 triệu thao tác Class A, 10 triệu Class B — xem số mới nhất trên chính trang đó).
+   - Cloudflare có thể giữ tạm một khoản nhỏ trên thẻ để kiểm tra thẻ hợp lệ.
+   - Ảnh ghi chú sau khi nén thường chỉ vài trăm KB, dùng cá nhân rất khó chạm mức này. Thỉnh thoảng xem mục **Billing** cho chắc.
+   - Không muốn thêm thẻ: bỏ qua bước 7–8; ảnh sẽ lưu thẳng trong vault và lên GitHub cùng ghi chú
+     (repo nặng dần, file lớn hơn 20 MB Fit không đẩy được).
+
+**7.2 Tạo bucket**
+**R2 object storage → Create bucket** → Bucket name `knowledge-images` → để mặc định phần còn lại → **Create bucket**.
+
+**7.3 Bật link công khai**
+Vào bucket → **Settings → Public Development URL → Enable** → gõ `allow` → **Allow** → copy link `https://pub-….r2.dev`.
+(Link `r2.dev` bị giới hạn tốc độ, đủ cho dùng cá nhân; dùng lâu dài có thể gắn domain riêng.)
+
+**7.4 Tạo API token**
+R2 **Overview** → **Account Details → API Tokens → Manage → Create Account API token**:
+| Ô | Chọn |
+|---|---|
+| Token name | `obsidian-ezimage` |
+| Permissions | **Object Read & Write** |
+| Specify bucket(s) | chỉ `knowledge-images` |
+
+**Create** → copy 3 thứ: **Access Key ID**, **Secret Access Key** (chỉ hiện **1 lần**), **Account ID** (ở trang Overview).
 
 ## Bước 8 — Cài đặt EzImage
 **Settings → EzImage**:
