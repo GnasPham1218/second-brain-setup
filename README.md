@@ -68,7 +68,26 @@ Khi đổi thiết bị, chạy đồng bộ **sau khi sửa** trên thiết b�
 
 ## 5. Lưu ảnh, PDF và xử lý lỗi
 
-Ảnh dán vào ghi chú và PDF nhỏ có thể lưu ngay trong vault để FIT gửi cùng ghi chú. Nếu muốn lưu ảnh bên ngoài GitHub, xem [bước 6](#6-tùy-chọn-lưu-ảnh-trên-cloudflare-r2-với-ezimage). Nếu muốn gom tệp vào một chỗ, đặt thư mục đính kèm là `Attachments` trong **Settings → Files and links** trên từng thiết bị. Mở thử tệp trên điện thoại sau khi đồng bộ để kiểm tra cả đường dẫn lẫn nội dung. [Các loại tệp FIT đồng bộ](https://github.com/joshuakto/fit#what-gets-synced)
+Ảnh và PDF nhỏ có thể lưu trong vault để FIT gửi cùng ghi chú. Nếu muốn lưu ảnh trên Cloudflare R2, xem [bước 6](#6-tùy-chọn-lưu-ảnh-trên-cloudflare-r2-với-ezimage).
+
+### Hiển thị ảnh trong GitHub Preview
+
+Trong Obsidian, vào **Settings → Files and links** và đặt các mục sau trên thiết bị dùng để dán ảnh.
+
+| Mục | Giá trị |
+| --- | --- |
+| **Default location for new attachments** | **In the folder specified below** |
+| **Attachment folder path** | `image` |
+| **Links → New link format** | **Path from current file** (một số phiên bản ghi **Relative path to file**) |
+| **Links → Use `[[Wikilinks]]`** | Tắt |
+
+Thư mục `image/` chứa tệp ở gốc vault. Hai tùy chọn trong **Links** giúp Obsidian chèn đường dẫn tương đối bằng cú pháp Markdown mà GitHub Preview hiển thị được. [Cài đặt Obsidian](https://obsidian.md/help/settings) · [Cú pháp ảnh trên GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images)
+
+1. Dán một ảnh mới vào ghi chú và chạy **Fit: Fit Sync**.
+2. Trên đúng nhánh GitHub đã chọn trong FIT, mở thư mục `image/` ở gốc repo để xác nhận PNG đã lên. Sau đó mở **Preview** của ghi chú để kiểm tra ảnh hiển thị.
+3. Các dòng nhúng cũ dạng `![[...]]` cần cập nhật riêng. Ví dụ, với ghi chú nằm trong `Programming/Git/00 - Dashboard/` và ảnh `test.png` nằm trong `image/`, dùng `![](../../../image/test.png)` rồi chạy FIT lại.
+
+### Xử lý lỗi đồng bộ
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |
