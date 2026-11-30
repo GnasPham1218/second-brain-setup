@@ -1,237 +1,130 @@
-# Bộ não thứ hai — học với AI mà không quên
+# Bộ não thứ hai với Obsidian miễn phí và GitHub
 
-Setup mình đang dùng hằng ngày để học: **ChatGPT giảng → Codex/Claude chép theo luật (AGENTS.md) → Obsidian lưu →
-Fit đồng bộ chữ lên GitHub, EzImage đẩy ảnh lên Cloudflare R2 → mở được trên điện thoại.**
-Minh họa tương tác (widget) của ChatGPT cũng chạy được ngay trong ghi chú.
+Dùng **Obsidian bản miễn phí** để viết và đọc ghi chú trên máy tính, Android và iPhone. Plugin cộng đồng **FIT** đồng bộ hai chiều ghi chú Markdown, hình ảnh và PDF nhẹ qua một **repo GitHub Private**. Bạn chỉ cần tài khoản GitHub Free. Obsidian dùng được mà không cần tài khoản Obsidian hay gói Obsidian Sync. [Obsidian Pricing](https://obsidian.md/pricing) · [Plugin FIT](https://github.com/joshuakto/fit)
 
-Kênh **Sang Phạm** — YouTube: Gnas1218.
-
-```
-ChatGPT ─link share─▶ Codex/Claude ─AGENTS.md─▶ knowledge-base (Obsidian)
- giảng + widget        transcript + sims.json        │  Dataview: chạy widget
-                                                     ├─ Fit ─────▶ GitHub (chữ, private)
-                                                     └─ EzImage ─▶ Cloudflare R2 (ảnh)
+```text
+Obsidian trên máy tính  ←→  FIT  ←→  GitHub Private  ←→  FIT  ←→  Obsidian trên điện thoại
 ```
 
-## Các bước
-| Bước | Việc | |
-|---|---|---|
-| 1 | Tải bộ khung | bắt buộc |
-| 2–4 | Obsidian + Dataview | bắt buộc |
-| 5–6 | GitHub + Fit (đồng bộ chữ) | bắt buộc |
-| 7–8 | Học trên ChatGPT, Codex/Claude chép thành note | bắt buộc |
-| 9 | Điện thoại | tuỳ chọn |
-| 10–11 | Cloudflare R2 + EzImage (đồng bộ ảnh) | **tuỳ chọn** — cần thêm thẻ thanh toán |
+Bộ khung của **Sang Phạm** · YouTube **Gnas1218**.
 
-**Vì sao ảnh không để chung với chữ trên GitHub mà tách ra R2 (bước 10–11)?**
-- Không có R2: ảnh dán vào note được lưu thành file trong vault, rồi Fit đẩy lên GitHub cùng ghi chú.
-  Ảnh nặng hơn chữ rất nhiều → repo phình dần, mỗi lần đồng bộ (nhất là trên điện thoại) chậm dần; file trên 20 MB Fit không đẩy được.
-- Có R2: EzImage nén ảnh rồi tải lên Cloudflare R2, note chỉ giữ một dòng link → repo GitHub chỉ có chữ, nhẹ, đồng bộ nhanh;
-  ảnh mở được trên mọi máy qua link.
-- Đổi lại: phải đăng ký R2 và thêm thẻ (gói miễn phí 10 GB/tháng, không trừ tiền nếu không vượt), và link ảnh là **công khai**.
-- Mới bắt đầu, ít ảnh → cứ bỏ qua bước 10–11; khi ảnh nhiều lên thì làm sau cũng được.
+## 1. Mở kho ghi chú trên máy tính
 
-## Cấu trúc
-```
-codex-knowledge-base/                  ◀ thư mục làm việc, chỉ ở trên máy
-├─ AGENTS.md                           luật cho AI (Codex tự đọc)
-├─ CLAUDE.md                           "@AGENTS.md" → Claude Code dùng chung luật
-├─ prompts/                            câu lệnh soạn sẵn
-├─ roadmaps/                           lộ trình học (không lên GitHub)
-├─ transcripts/                        cuộc chat đầy đủ (không lên GitHub)
-└─ knowledge-base/                     ◀ VAULT Obsidian · Fit đẩy thư mục này lên GitHub
-   ├─ .obsidian/                       cài đặt (Templates trỏ sẵn)
-   └─ Programming/Git/                 mỗi môn một thư mục (ví dụ: Git)
-      ├─ 00 - Dashboard/               dashboard + note ví dụ widget
-      ├─ 99 - Templates/               Concept · Lesson · Exercise · Review
-      ├─ Reviews/                      Open Questions · Review Schedule
-      └─ _scripts/                     dilr.js (vẽ widget) · sims.json (dữ liệu widget)
+1. Trên trang repo bộ khung này, chọn **Code → Download ZIP**, giải nén và đặt tên thư mục là `codex-knowledge-base`.
+2. Cài [Obsidian](https://obsidian.md/download), chọn **Open folder as vault** và mở đúng thư mục con **`knowledge-base`**.
+3. Vào **Settings → Community plugins → Turn on community plugins → Browse**, tìm **FIT** rồi chọn **Install → Enable**.
+
+Bộ khung và kho ghi chú có hai vị trí riêng. FIT gửi nội dung trong vault `knowledge-base/` vào repo cá nhân ở bước 2. Các thư mục `roadmaps/`, `transcripts/` và `prompts/` nằm cạnh vault trên máy tính.
+
+```text
+codex-knowledge-base/
+├── AGENTS.md
+├── CLAUDE.md
+├── prompts/
+├── roadmaps/
+├── transcripts/
+└── knowledge-base/             ← mở thư mục này trong Obsidian
+    ├── .obsidian/             ← cài đặt riêng trên từng thiết bị
+    └── Programming/Git/       ← ghi chú mẫu, template và mã widget
 ```
 
----
+## 2. Tạo repo riêng và cấp quyền cho FIT
 
-## Bước 1 — Tải bộ khung (KHÔNG clone)
-Repo này chỉ là **bộ khung**. Thư mục làm việc của bạn không cần git; ghi chú của bạn sẽ lên **repo private riêng của bạn** qua Fit ở bước 5–6.
-
-| | Là gì | Ở đâu |
-|---|---|---|
-| `second-brain-setup` (repo này) | bộ khung, tải một lần | GitHub của Sang Phạm |
-| `knowledge-base` của bạn | ghi chú bạn học được | repo **private** của chính bạn (tạo ở bước 5), Fit đồng bộ |
-
-1. Trang này → **Code → Download ZIP** → giải nén → đổi tên thư mục thành `codex-knowledge-base` → để vd ở `Documents/`.
-   Tải ZIP thì không kèm thư mục `.git` của repo này.
-2. Lỡ `git clone` rồi: vào thư mục gốc, xoá thư mục `.git` để cắt liên kết với repo này.
-   - Windows PowerShell: `Remove-Item -Recurse -Force .git`
-   - macOS / Linux: `rm -rf .git`
-3. Học môn khác Git: đổi tên `knowledge-base/Programming/Git` thành môn của bạn và sửa đường dẫn trong
-   `knowledge-base/.obsidian/templates.json` (khối widget tự tìm `_scripts/`, không cần sửa).
-
-## Bước 2 — Tải và mở Obsidian
-1. Tải tại https://obsidian.md → cài.
-2. Mở Obsidian → **Open folder as vault** → chọn đúng thư mục **`knowledge-base`** — không chọn thư mục gốc, không chọn `Programming/Git`.
-   Mở sai thư mục thì Obsidian tạo thêm một `.obsidian` lạ và cài đặt Templates không khớp.
-3. **Settings → Core plugins**: kiểm tra **Templates** đang bật (thư mục template đã trỏ sẵn tới `99 - Templates`).
-
-## Bước 3 — Cài 2 plugin cộng đồng: Dataview và Fit
-**Settings → Community plugins → Turn on community plugins → Browse**, tìm và **Install → Enable** lần lượt:
-
-| Plugin | Dùng để |
-|---|---|
-| **Dataview** | dashboard + chạy widget ChatGPT trong note |
-| **Fit** | đồng bộ vault với GitHub (máy tính + điện thoại, không cần cài git) |
-
-Plugin thứ ba, **EzImage** (đẩy ảnh lên Cloudflare R2), là tuỳ chọn — cài ở bước 11.
-
-## Bước 4 — Cài đặt Dataview
-**Settings → Dataview**:
-| Mục | Giá trị |
-|---|---|
-| Enable Inline Queries | bật |
-| Enable JavaScript Queries | **bật** (bắt buộc để chạy widget) |
-| Enable Inline JavaScript Queries | tắt |
-
-Kiểm tra: mở `Programming/Git/00 - Dashboard/Example - ChatGPT Widget.md` ở chế độ đọc → bấm `git add`, `git commit`.
-Thấy widget đổi trạng thái là xong.
-
-## Bước 5 — GitHub: repo + token
-**5.1 Tạo repo (phải có sẵn nhánh `main`)**
-1. GitHub → **New repository** → Repository name `knowledge-base` → **Private**.
-2. Tích **Add a README file** → **Create repository**.
-   Bắt buộc: repo rỗng hoàn toàn thì chưa có nhánh nào, Fit sẽ không chọn được `main`.
-   Lỡ tạo repo rỗng: trên trang repo bấm **creating a new file** (hoặc **Add file → Create new file**) → tên `README.md` → **Commit changes**.
-
-**5.2 Tạo token**
-Ảnh đại diện → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
-| Ô | Chọn |
-|---|---|
-| Token name | `obsidian-fit` |
-| Expiration | vd 90 ngày (hết hạn thì tạo token mới, dán lại vào Fit) |
-| Resource owner | **tài khoản đang chứa repo** `knowledge-base` |
-| Repository access | **Only select repositories** → `knowledge-base` |
-| Permissions → Repository permissions → **Contents** | **Read and write** (Metadata: Read-only tự bật theo) |
-
-**Generate token** → copy ngay (chuỗi bắt đầu bằng `github_pat_`, chỉ hiện một lần).
-
-## Bước 6 — Cài đặt Fit
-**Settings → Fit** (cuối danh sách Community plugins), làm từ trên xuống:
-
-1. **Github personal access token**: dán token (chuỗi `github_pat_…`).
-2. Kéo lên **trên cùng** trang cài đặt Fit → mục **GitHub user info** → bấm nút **Authenticate user**.
-   Dòng **Unauthenticated** phải đổi thành ảnh đại diện + tên tài khoản GitHub. Chưa đổi thì đừng làm tiếp (xem bảng lỗi bên dưới).
-3. **Repository owner**: tên tài khoản GitHub (chọn trong gợi ý hoặc gõ tay).
-4. **Repository name**: `knowledge-base`.
-5. **Branch name**: bấm nút **↻** cạnh "Repository info" (nút này chỉ bấm được sau khi đã Authenticate) → chọn **`main`**.
-6. **Encryption password**: để trống (tính năng nâng cao).
-7. Phần đồng bộ bên dưới: bật **Auto sync**, kiểm tra mỗi **5** phút; thông báo thay đổi/xung đột tắt (bật nếu muốn thấy).
-8. Bấm **View your vault on GitHub** để chắc đã trỏ đúng repo → đóng Settings → bấm nút **Fit Sync** trên thanh bên trái.
-   Mở lại repo trên GitHub, thấy thư mục `Programming/` là xong. (File `README.md` của repo cũng được kéo về vault — giữ hoặc xoá đều được.)
-
-| Gặp | Cách xử lý |
-|---|---|
-| Vẫn **Unauthenticated** sau khi dán | chưa bấm **Authenticate user** (đầu trang) · nếu đã bấm mà báo *Authentication failed*: token thiếu ký tự / hết hạn / sai Resource owner → tạo token mới, dán lại |
-| **Branch name** không có gì để chọn | (1) chưa Authenticate → làm thao tác 2 ở trên · (2) repo chưa có nhánh → làm 5.1 bước 2 · (3) token không được cấp quyền repo này → GitHub sửa token, Repository access thêm `knowledge-base` · xong bấm ↻ |
-| Không thấy repo trong gợi ý | token chưa được cấp quyền cho repo đó → sửa token: Repository access → thêm `knowledge-base` |
-
-Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy thư mục `.obsidian`, nên token không lên GitHub.
-
-## Bước 7 — Học trên ChatGPT
-1. Lộ trình: dán `prompts/01-lo-trinh.md` → lưu kết quả vào `roadmaps/<Môn>-Roadmap.md`.
-2. Mỗi bài: dán `prompts/02-bai-hoc.md` ở đầu chat. Chỗ khó thì nhờ: *"vẽ minh họa tương tác cho phần này"* — ChatGPT trả về widget bấm được.
-3. Học xong bài: **Share → Copy link** cuộc chat.
-
-## Bước 8 — Codex / Claude chép thành note (kèm minh họa)
-Mở **thư mục gốc** `codex-knowledge-base` bằng Codex (tự đọc `AGENTS.md`) hoặc Claude Code (đọc `CLAUDE.md` → `@AGENTS.md`):
-1. *"Đây là link share ChatGPT bài …: <link>. Xuất full transcript và các widget theo AGENTS.md."*
-   → `transcripts/…md` + các widget thêm vào `_scripts/sims.json`.
-   Nếu Codex không mở được link (máy chặn mạng, link riêng tư…): trong ChatGPT chép toàn bộ cuộc chat vào `transcripts/<tên>.md`
-   rồi nhờ Codex chuẩn hoá theo AGENTS.md — phần chữ vẫn đủ, nhưng widget phải nhờ ChatGPT gửi lại mã hoặc bỏ qua.
-2. *"Tổng hợp kiến thức bài … từ transcripts/… vào knowledge-base theo AGENTS.md."*
-3. Codex **đề xuất danh sách file và chờ** → kiểm tra → gõ `ok` → note được viết, widget nhúng đúng chỗ bằng khối `dataviewjs`:
-   ```js
-   let dir = dv.current().file.folder, S = null;      // tự tìm _scripts/ gần nhất
-   for (;;) {
-     const p = (dir ? dir + "/" : "") + "_scripts/";
-     if (await dv.io.load(p + "sims.json") !== undefined) { S = p; break; }
-     if (!dir) break;
-     dir = dir.includes("/") ? dir.slice(0, dir.lastIndexOf("/")) : "";
-   }
-   const mod = { exports: {} };
-   new Function("module", "exports", await dv.io.load(S + "dilr.js"))(mod, mod.exports);
-   const sim = JSON.parse(await dv.io.load(S + "sims.json")).find(s => s.i === 1);
-   mod.exports.mount(this.container.createDiv(), sim.scope, sim.tpl);
-   ```
-Câu lệnh đầy đủ: `prompts/03-tong-hop.md`.
-
-## Bước 9 — Điện thoại
-Cài Obsidian → tạo vault **trống** → bật community plugins → cài **Fit** →
-dán token → **Authenticate user** → chọn `knowledge-base` / `main` → **Fit Sync**. Nếu đã làm bước 10–11, ảnh nằm trên R2 nên hiện ngay.
-Fit không đồng bộ `.obsidian`, nên trên điện thoại phải tự cài lại: **Dataview** (bật Enable JavaScript Queries để xem widget),
-**EzImage** (điền lại key, nếu đã làm bước 10–11) để dán ảnh từ điện thoại, và bật core plugin **Templates** trỏ tới `Programming/Git/99 - Templates`.
-
-## Bước 10 — (Tuỳ chọn) Cloudflare R2: đăng ký, bucket, key
-Để ảnh không làm repo GitHub nặng dần — xem lý do ở mục [Các bước](#các-bước). Không làm bước 10–11 thì ảnh lưu trong vault như bình thường.
-
-**10.1 Đăng ký R2 (chỉ làm một lần)**
-1. Cloudflare dashboard → **R2 object storage** → trang **Add R2 subscription to my account**.
-2. Thêm phương thức thanh toán (thẻ) → bấm **Add R2 subscription to my account**.
-   - Trang ghi **Total Due Now: $0.00**; chỉ bị tính tiền khi vượt mức miễn phí mỗi tháng
-     (10 GB lưu trữ, 1 triệu thao tác Class A, 10 triệu Class B — xem số mới nhất trên chính trang đó).
-   - Cloudflare có thể giữ tạm một khoản nhỏ trên thẻ để kiểm tra thẻ hợp lệ.
-   - Ảnh ghi chú sau khi nén thường chỉ vài trăm KB, dùng cá nhân rất khó chạm mức này. Thỉnh thoảng xem mục **Billing** cho chắc.
-3. Xong sẽ thấy trang **Activate R2 — Purchase complete**, bên phải là **Order summary: R2 $0 / month** (Due today $0/month)
-   → bấm **Continue to R2** để sang bước 10.2.
-
-**10.2 Tạo bucket**
-**R2 object storage → Create bucket** → Bucket name `knowledge-images` → để mặc định phần còn lại → **Create bucket**.
-
-**10.3 Bật link công khai**
-Vào bucket → **Settings → Public Development URL → Enable** → gõ `allow` → **Allow** → copy link `https://pub-….r2.dev`.
-(Link `r2.dev` bị giới hạn tốc độ, đủ cho dùng cá nhân; dùng lâu dài có thể gắn domain riêng.)
-
-**10.4 Tạo API token**
-R2 **Overview** → **Account Details → API Tokens → Manage → Create Account API token**:
-| Ô | Chọn |
-|---|---|
-| Token name | `obsidian-ezimage` |
-| Permissions | **Object Read & Write** |
-| Specify bucket(s) | chỉ `knowledge-images` |
-
-**Create** → copy 3 thứ: **Access Key ID**, **Secret Access Key** (chỉ hiện **1 lần**), **Account ID** (ở trang Overview).
-
-## Bước 11 — (Tuỳ chọn) Cài và cài đặt EzImage
-1. **Settings → Community plugins → Browse** → tìm **EzImage** → **Install → Enable**.
-2. **Settings → EzImage**, điền:
+1. Đăng nhập GitHub, chọn **New repository**, đặt tên `knowledge-base` và chọn **Private**.
+2. Bật **Add a README file** rồi tạo repo. Commit đầu tiên tạo nhánh mặc định, thường là `main`. Nếu đã tạo repo trống, dùng **creating a new file** để tạo và commit `README.md`. Nếu nhánh mặc định có tên khác, dùng đúng tên đó trên cả hai thiết bị.
+3. Mở GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+4. Đặt tên như `obsidian-fit-desktop`, chọn ngày hết hạn và điền các quyền sau.
 
 | Mục | Giá trị |
-|---|---|
-| Provider | **R2** |
-| Account ID / Access Key ID / Secret Access Key | ở bước 10 |
-| Bucket name | `knowledge-images` |
-| Public URL | link `r2.dev` ở bước 10 |
-| Path template | `{yyyy}/{MM}/{timestamp}-{random}.{ext}` |
-| Markdown image template | `![]({{url}})` |
-| Compress | bật · bỏ qua `gif` |
-| Max width / Quality | `1920` / `90` |
-| Max file size | `20` MB |
-| Strip EXIF | bật |
-| Save locally by default | tắt |
+| --- | --- |
+| **Resource owner** | Tài khoản sở hữu repo cá nhân |
+| **Repository access** | **Only select repositories** → `knowledge-base` |
+| **Repository permissions → Contents** | **Read and write** |
+| **Metadata** | **Read-only**, GitHub tự thêm |
 
-Kiểm tra: chụp màn hình → **Ctrl+V** vào một note → thấy link `![](https://pub-….r2.dev/2026/…)` và ảnh hiện ra.
-⚠ Link R2 công khai: không dán ảnh nhạy cảm.
+5. Chọn **Generate token** và sao chép token vào trình quản lý mật khẩu. GitHub chỉ hiện giá trị token lúc tạo. Làm tương tự để tạo token `obsidian-fit-mobile` cho điện thoại và có thể thu hồi riêng khi cần. [Hướng dẫn tạo token của GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
 
+## 3. Đồng bộ từ máy tính lên GitHub
 
-## Bảo mật
-| Thứ | Nằm ở | Quy tắc |
-|---|---|---|
-| Token GitHub | `.obsidian/plugins/fit/data.json` | fine-grained, 1 repo, chỉ Contents, có hạn |
-| Key R2 | `.obsidian/plugins/ezimage/data.json` | Object Read & Write, 1 bucket |
+1. Sao lưu thư mục vault trước lần đồng bộ đầu tiên. FIT đang ở giai đoạn beta.
+2. Vào **Settings → FIT**, dán token máy tính vào **GitHub personal access token** và bấm **Authenticate user**. Kiểm tra tên tài khoản hiện trong phần thông tin người dùng.
+3. Chọn **Repository owner** là tài khoản của bạn, **Repository name** là `knowledge-base` và **Branch name** là `main` hoặc tên nhánh đã tạo. Nếu danh sách nhánh chưa cập nhật, bấm **↻** ở phần thông tin repo.
+4. Để trống **Encryption password** cho cấu hình trong hướng dẫn này. Mở bảng lệnh trong Obsidian, tìm **Fit: Fit Sync** và chờ chạy xong.
+5. Mở repo trên GitHub, kiểm tra nhãn **Private** và tìm thư mục `Programming/` ở gốc repo. File `README.md` tạo trên GitHub cũng sẽ được tải về vault. [Cách cài đặt và đồng bộ lần đầu của FIT](https://github.com/joshuakto/fit#setup)
 
-Không gửi `.obsidian/plugins/` cho ai (đã có trong `.gitignore`). Lỡ lộ token/key → xoá ngay trên GitHub/Cloudflare, tạo cái mới.
+## 4. Đồng bộ với Android hoặc iPhone
 
-## Nguồn
-- Fit: https://github.com/joshuakto/fit
-- EzImage: https://community.obsidian.md/plugins/ezimage
-- Cloudflare R2 — API tokens: https://developers.cloudflare.com/r2/api/tokens/ · Public buckets: https://developers.cloudflare.com/r2/buckets/public-buckets/
-- Dataview: https://blacksmithgu.github.io/obsidian-dataview/
+1. Cài Obsidian trên điện thoại và tạo một **vault trống** tên `knowledge-base`. Nếu iPhone hiện tùy chọn **Store in iCloud**, để tắt để dùng kho cục bộ.
+2. Trong vault mới, vào **Settings → Community plugins**, bật plugin cộng đồng rồi cài và bật **FIT**.
+3. Mở **Settings → FIT**, dán token điện thoại, bấm **Authenticate user**, rồi chọn **cùng owner, repo và nhánh** như máy tính.
+4. Mở bảng lệnh Obsidian trên điện thoại bằng cách vuốt xuống trong màn hình ghi chú, tìm **Fit: Fit Sync** và đợi ghi chú được tải về. Nếu cần, ghim **Fit Sync** vào menu lệnh qua **Settings → Appearance → Ribbon menu configuration**. [Cách chạy FIT trên điện thoại](https://github.com/joshuakto/fit#manually-trigger-sync-on-obsidian-mobile)
 
-Tên nút trên GitHub/Cloudflare/Obsidian có thể đổi theo thời gian.
+### Kiểm tra hai chiều
+
+1. **Máy tính → điện thoại.** Trên máy tính, tạo ghi chú `Kiem tra dong bo.md`, đính kèm một ảnh hoặc PDF nhỏ từ trong vault, rồi chạy **Fit: Fit Sync**. Chạy lệnh trên điện thoại và mở thử cả ghi chú lẫn tệp.
+2. **Điện thoại → máy tính.** Thêm một dòng vào ghi chú trên điện thoại, chạy **Fit: Fit Sync** rồi chạy lại trên máy tính. Mở ghi chú để kiểm tra dòng vừa thêm.
+
+Khi đổi thiết bị, chạy đồng bộ **sau khi sửa** trên thiết bị cũ và **trước khi sửa** trên thiết bị mới. Sau khi thử thành công, bạn có thể bật **Auto sync** trong FIT trên từng thiết bị. Khi cần xác nhận đã gửi thay đổi trước khi rời Obsidian trên điện thoại, chạy lệnh thủ công và chờ hoàn tất.
+
+## 5. Lưu ảnh, PDF và xử lý lỗi
+
+Ảnh dán vào ghi chú và PDF nhỏ có thể lưu ngay trong vault để FIT gửi cùng ghi chú. Nếu muốn lưu ảnh bên ngoài GitHub, xem [bước 6](#6-tùy-chọn-lưu-ảnh-trên-cloudflare-r2-với-ezimage). Nếu muốn gom tệp vào một chỗ, đặt thư mục đính kèm là `Attachments` trong **Settings → Files and links** trên từng thiết bị. Mở thử tệp trên điện thoại sau khi đồng bộ để kiểm tra cả đường dẫn lẫn nội dung. [Các loại tệp FIT đồng bộ](https://github.com/joshuakto/fit#what-gets-synced)
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| **Unauthenticated** hoặc lỗi quyền | Kiểm tra đã bấm **Authenticate user**, token còn hạn và được cấp **Contents → Read and write** cho đúng repo. |
+| Danh sách nhánh trống | Kiểm tra repo đã có commit đầu tiên, xác thực tài khoản rồi tải lại danh sách nhánh. |
+| Ghi chú có hai bản | FIT giữ bản cục bộ và lưu bản từ GitHub trong `_fit/`. So sánh hai bản, gộp nội dung vào ghi chú chính, dọn bản xung đột sau khi đã kiểm tra rồi đồng bộ lại. |
+| Ảnh hoặc PDF báo quá lớn | Nén tệp và thử lại. FIT ghi nhận tệp trên khoảng 10 MB có thể gặp lỗi và khuyên đưa tệp trên 20 MB ra khỏi vault đồng bộ. |
+| Thiếu plugin hoặc thiết lập trên điện thoại | Cài plugin và cấu hình trên từng thiết bị. FIT loại trừ `.obsidian/` theo mặc định. |
+
+Giữ token trong FIT hoặc trình quản lý mật khẩu. Tránh đưa token và tệp cấu hình plugin vào repo hoặc ghi chú. Nếu token bị lộ, thu hồi trên GitHub và cấp token mới cho thiết bị tương ứng. [Xử lý lỗi FIT](https://github.com/joshuakto/fit#common-issues)
+
+## 6. Tùy chọn: Lưu ảnh trên Cloudflare R2 với EzImage
+
+Khi có nhiều ảnh, bạn có thể để EzImage tải ảnh lên R2. Ghi chú chỉ chứa link ảnh và FIT vẫn đồng bộ ghi chú qua GitHub. **Ai có URL ảnh đều xem được ảnh**, kể cả khi repo GitHub là Private. Dùng một bucket riêng cho ảnh có thể công khai. Ảnh riêng tư có thể tiếp tục lưu trong vault theo bước 5.
+
+### 6.1. Kích hoạt R2 và tạo bucket
+
+1. Mở [Cloudflare Dashboard](https://dash.cloudflare.com/) → **R2 Object Storage**. Nếu đây là lần đầu, thêm phương thức thanh toán và xác nhận kích hoạt **R2 subscription**.
+2. Chọn **Create bucket**, đặt tên `knowledge-images` và dùng lớp lưu trữ **Standard**.
+3. Trong bucket, mở **Settings → Public Development URL → Enable**. Gõ `allow` rồi chọn **Allow**. Sao chép URL có dạng `https://pub-….r2.dev` để điền vào EzImage. Cloudflare giới hạn tốc độ của URL này và dành nó cho mục đích phát triển, thử nghiệm.
+
+R2 Standard có hạn mức miễn phí hằng tháng gồm 10 GB-tháng lưu trữ, 1 triệu thao tác Class A và 10 triệu thao tác Class B. Cloudflare tính phí phần vượt hạn mức. [Giá R2](https://developers.cloudflare.com/r2/pricing/#free-tier) · [Bật URL công khai](https://developers.cloudflare.com/r2/buckets/public-buckets/#enable-public-development-url)
+
+### 6.2. Tạo khóa tải ảnh lên
+
+1. Về trang **R2 Object Storage → Overview**. Trong **Account Details**, chọn **Manage** cạnh **API Tokens**, rồi chọn **Create Account API token**.
+2. Đặt tên `obsidian-ezimage`, chọn **Object Read & Write** và giới hạn quyền vào riêng bucket `knowledge-images`.
+3. Tạo token và lưu **Access Key ID** cùng **Secret Access Key** trong trình quản lý mật khẩu. Cloudflare chỉ hiện Secret Access Key lúc tạo. Lấy thêm **Account ID** từ trang tổng quan R2. [Tạo khóa R2](https://developers.cloudflare.com/r2/api/tokens/)
+
+### 6.3. Cấu hình EzImage trong Obsidian
+
+Vào **Settings → Community plugins → Browse**, tìm **EzImage**, chọn **Install → Enable**. Mở **Settings → EzImage** và điền các mục sau. [Tài liệu EzImage](https://community.obsidian.md/plugins/ezimage)
+
+| Mục | Giá trị |
+| --- | --- |
+| **Provider** | `R2` |
+| **Account ID**, **Access Key ID**, **Secret Access Key** | Các giá trị ở bước 6.2 |
+| **Bucket Name** | `knowledge-images` |
+| **Public URL** | URL `https://pub-….r2.dev` ở bước 6.1 |
+| **Compress Images** | Bật. Có thể giữ mặc định **Max Width** `1920` và **Quality** `85`. |
+| **Path Template** | `{yyyy}/{MM}/{timestamp}-{random}.{ext}` |
+| **Markdown Image Template** | `![]({{url}})` |
+| **Default to Local Save mode** | Tắt để dán ảnh ở chế độ tải lên R2. |
+
+Giữ khóa trong EzImage và trình quản lý mật khẩu. Nếu khóa bị lộ, thu hồi token trong Cloudflare và tạo khóa mới.
+
+### 6.4. Kiểm tra trên máy tính và điện thoại
+
+1. Trên máy tính, dán một ảnh thử có thể công khai vào ghi chú. Kiểm tra ảnh xuất hiện trong bucket và ghi chú có link Markdown dạng `![](https://pub-….r2.dev/…)`.
+2. Chạy **Fit: Fit Sync** trên máy tính rồi trên điện thoại. Mở ghi chú ở chế độ đọc khi điện thoại có mạng để xem ảnh. Điện thoại chỉ cần EzImage và khóa R2 nếu bạn cũng muốn **tải ảnh lên từ điện thoại**.
+3. Nếu ảnh đã tải lên nhưng không hiện, mở **URL đầy đủ của ảnh** trong trình duyệt và kiểm tra **Public URL** trong EzImage cùng thiết lập **Public URL Access** của bucket. Nếu EzImage báo lỗi khi tải lên, kiểm tra Account ID, cặp khóa và quyền **Object Read & Write** cho đúng bucket.
+
+Để lưu một ảnh riêng tư vào vault, chuyển EzImage sang **Local Save mode** trước khi dán. Thiết lập R2 này áp dụng khi bạn tải ảnh lên qua EzImage. Các ảnh cũ trong vault vẫn được FIT đồng bộ dưới dạng tệp.
+
+## Tùy chọn cho quy trình học với AI
+
+- **Lộ trình và bài học.** Dùng [prompt lộ trình](prompts/01-lo-trinh.md) và lưu kết quả vào `roadmaps/`. Dùng [prompt bài học](prompts/02-bai-hoc.md) để bắt đầu học với ChatGPT.
+- **Chuyển bài học thành ghi chú.** Mở thư mục `codex-knowledge-base` trong Codex hoặc Claude Code. Gửi link chia sẻ bài học và nhờ xuất transcript theo [AGENTS.md](AGENTS.md). Nếu công cụ không đọc được link, chép nội dung cuộc trò chuyện vào `transcripts/`. Dùng [prompt tổng hợp](prompts/03-tong-hop.md) để đề xuất các ghi chú trong vault, duyệt danh sách rồi mới ghi file. Chạy FIT sau khi ghi xong.
+- **Dashboard, widget và template.** Trên thiết bị muốn xem widget, cài **Dataview** và bật **Enable JavaScript Queries**. Mở [ghi chú widget mẫu](knowledge-base/Programming/Git/00%20-%20Dashboard/Example%20-%20ChatGPT%20Widget.md) ở chế độ đọc để thử. Chỉ bật JavaScript cho vault có mã bạn tin cậy. Để dùng template, bật core plugin **Templates** và đặt thư mục `Programming/Git/99 - Templates`. Nếu đổi tên môn học, cập nhật đường dẫn template tương ứng. [Dataview](https://blacksmithgu.github.io/obsidian-dataview/)

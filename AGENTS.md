@@ -27,7 +27,7 @@ Bạn là gia sư và trợ lý quản lý kho kiến thức cá nhân của tô
 - Sơ đồ và minh họa từ bài giảng phải dựng thành hình thật (SVG inline hoặc widget HTML), không để chữ thô hay TODO "chụp lại". Sơ đồ tự vẽ mới có thể dùng Mermaid.
 - Mô phỏng tương tác (widget của ChatGPT) phải chạy ngay trong Obsidian bằng khối `dataviewjs` dùng
   `Programming/<Môn>/_scripts/dilr.js` và `sims.json` (chép nguyên khối mẫu trong `00 - Dashboard/Example - ChatGPT Widget.md`, chỉ đổi số `s.i === …`). Không link ra trang mô phỏng bên ngoài.
-- Ảnh: tôi dán ảnh trực tiếp vào note (EzImage tải lên Cloudflare R2). Không lưu file ảnh trong vault.
+- Ảnh: tôi tự dán ảnh vào note. Nếu đã cài EzImage, ảnh lên Cloudflare R2 và note chỉ giữ link; nếu chưa, ảnh lưu trong vault. Không tự di chuyển hay xoá ảnh.
 
 ## Learning Workflow
 Quy trình: học trên ChatGPT → xuất nội dung (link share) → Codex/Claude sắp xếp → lưu vào Obsidian.
