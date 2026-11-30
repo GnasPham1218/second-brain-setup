@@ -123,8 +123,11 @@ Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy 
      (10 GB lưu trữ, 1 triệu thao tác Class A, 10 triệu Class B — xem số mới nhất trên chính trang đó).
    - Cloudflare có thể giữ tạm một khoản nhỏ trên thẻ để kiểm tra thẻ hợp lệ.
    - Ảnh ghi chú sau khi nén thường chỉ vài trăm KB, dùng cá nhân rất khó chạm mức này. Thỉnh thoảng xem mục **Billing** cho chắc.
-   - Không muốn thêm thẻ: bỏ qua bước 7–8; ảnh sẽ lưu thẳng trong vault và lên GitHub cùng ghi chú
-     (repo nặng dần, file lớn hơn 20 MB Fit không đẩy được).
+3. Xong sẽ thấy trang **Activate R2 — Purchase complete**, bên phải là **Order summary: R2 $0 / month** (Due today $0/month)
+   → bấm **Continue to R2** để sang bước 7.2.
+
+> Không muốn thêm thẻ: bỏ qua bước 7–8; ảnh sẽ lưu thẳng trong vault và lên GitHub cùng ghi chú
+> (repo nặng dần, file lớn hơn 20 MB Fit không đẩy được).
 
 **7.2 Tạo bucket**
 **R2 object storage → Create bucket** → Bucket name `knowledge-images` → để mặc định phần còn lại → **Create bucket**.
