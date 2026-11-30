@@ -32,9 +32,20 @@ codex-knowledge-base/                  ◀ thư mục làm việc, chỉ ở tr�
 
 ---
 
-## Bước 1 — Tải bộ khung
-1. Trang này → **Code → Download ZIP** → giải nén, đổi tên thành `codex-knowledge-base`, để vd ở `Documents/`.
-2. Học môn khác Git: đổi tên `Programming/Git` thành môn của bạn và sửa đường dẫn trong
+## Bước 1 — Tải bộ khung (KHÔNG clone)
+Repo này chỉ là **bộ khung**. Thư mục làm việc của bạn không cần git; ghi chú của bạn sẽ lên **repo private riêng của bạn** qua Fit ở bước 5–6.
+
+| | Là gì | Ở đâu |
+|---|---|---|
+| `second-brain-setup` (repo này) | bộ khung, tải một lần | GitHub của Sang Phạm |
+| `knowledge-base` của bạn | ghi chú bạn học được | repo **private** của chính bạn (tạo ở bước 5), Fit đồng bộ |
+
+1. Trang này → **Code → Download ZIP** → giải nén → đổi tên thư mục thành `codex-knowledge-base` → để vd ở `Documents/`.
+   Tải ZIP thì không kèm thư mục `.git` của repo này.
+2. Lỡ `git clone` rồi: vào thư mục gốc, xoá thư mục `.git` để cắt liên kết với repo này.
+   - Windows PowerShell: `Remove-Item -Recurse -Force .git`
+   - macOS / Linux: `rm -rf .git`
+3. Học môn khác Git: đổi tên `knowledge-base/Programming/Git` thành môn của bạn và sửa đường dẫn trong
    `knowledge-base/.obsidian/templates.json` (khối widget tự tìm `_scripts/`, không cần sửa).
 
 ## Bước 2 — Tải và mở Obsidian
