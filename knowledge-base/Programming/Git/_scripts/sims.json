@@ -1,0 +1,13 @@
+[
+ {
+  "i": 1,
+  "msg": 0,
+  "kind": "sim",
+  "title": "Mô phỏng: Working Directory → Staging Area → Repository",
+  "scope": [
+   "{@body const [files,setFiles]=DIL.useState([{name:\"index.html\",st:\"modified\"},{name:\"style.css\",st:\"modified\"}])}",
+   "{@body const [commits,setCommits]=DIL.useState([\"c1 · init\"])}"
+  ],
+  "tpl": "<card gap={3}>\n  <title>Mô phỏng: Working Directory → Staging Area → Repository</title>\n  <grid columns={3} gap={3}>\n    <grid-item>\n      <caption weight=\"medium\">Working Directory</caption>\n      {#each files.filter(f=>f.st===\"modified\") as f}\n        <row background=\"surface\" radius=\"md\" padding={2} align=\"center\">\n          <text size=\"sm\">{f.name}</text>\n          <spacer/>\n          <button variant=\"outline\" onClick={()=>setFiles(files.map(x=>x.name===f.name?{...x,st:\"staged\"}:x))}>git add</button>\n        </row>\n      {/each}\n    </grid-item>\n    <grid-item>\n      <caption weight=\"medium\">Staging Area</caption>\n      {#each files.filter(f=>f.st===\"staged\") as f}\n        <row background=\"surface\" radius=\"md\" padding={2}>\n          <text size=\"sm\">{f.name}</text>\n          <spacer/>\n          <badge color=\"warning\">staged</badge>\n        </row>\n      {/each}\n    </grid-item>\n    <grid-item>\n      <caption weight=\"medium\">Repository (.git)</caption>\n      {#each commits as c}\n        <row background=\"surface\" radius=\"md\" padding={2}>\n          <text size=\"sm\" mono=\"true\">{c}</text>\n        </row>\n      {/each}\n    </grid-item>\n  </grid>\n  <row>\n    <button onClick={()=>{const s=files.filter(f=>f.st===\"staged\"); if(!s.length) return; setCommits([...commits,\"c\"+(commits.length+1)+\" · \"+s.map(f=>f.name).join(\", \")]); setFiles(files.map(x=>x.st===\"staged\"?{...x,st:\"clean\"}:x));}}>git commit</button>\n    <button variant=\"outline\" color=\"secondary\" onClick={()=>setFiles(files.map(x=>({...x,st:\"modified\"})))}>Sửa cả hai file</button>\n  </row>\n  <caption>git add đưa file vào Staging Area; git commit chụp lại đúng những gì đang ở Staging Area.</caption>\n</card>"
+ }
+]

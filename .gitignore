@@ -1,0 +1,8 @@
+# Chỉ giữ cài đặt vault ở knowledge-base/.obsidian — mọi .obsidian khác là do mở nhầm thư mục làm vault
+**/.obsidian/
+!knowledge-base/.obsidian/
+# Cài đặt plugin chứa token GitHub (Fit) và key Cloudflare (EzImage) — KHÔNG BAO GIỜ đẩy lên
+knowledge-base/.obsidian/plugins/
+knowledge-base/.obsidian/workspace*.json
+.DS_Store
+Thumbs.db
