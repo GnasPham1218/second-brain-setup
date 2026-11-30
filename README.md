@@ -96,12 +96,12 @@ Thấy widget đổi trạng thái là xong.
 ## Bước 6 — Cài đặt Fit
 **Settings → Fit** (cuối danh sách Community plugins), làm từ trên xuống:
 
-1. **Github personal access token**: dán token → bấm ra ngoài ô (hoặc Enter).
-   Ô trạng thái trên cùng phải đổi từ **Unauthenticated** sang tên tài khoản GitHub của bạn.
-2. **Repository info**: bấm nút **↻** (làm mới) bên phải để Fit tải danh sách repo và nhánh.
-3. **Repository owner**: tên tài khoản GitHub (tự gợi ý sau khi xác thực, hoặc gõ tay).
+1. **Github personal access token**: dán token (chuỗi `github_pat_…`).
+2. Kéo lên **trên cùng** trang cài đặt Fit → mục **GitHub user info** → bấm nút **Authenticate user**.
+   Dòng **Unauthenticated** phải đổi thành ảnh đại diện + tên tài khoản GitHub. Chưa đổi thì đừng làm tiếp (xem bảng lỗi bên dưới).
+3. **Repository owner**: tên tài khoản GitHub (chọn trong gợi ý hoặc gõ tay).
 4. **Repository name**: `knowledge-base`.
-5. **Branch name**: bấm ↻ lần nữa nếu trống → chọn **`main`**.
+5. **Branch name**: bấm nút **↻** cạnh "Repository info" (nút này chỉ bấm được sau khi đã Authenticate) → chọn **`main`**.
 6. **Encryption password**: để trống (tính năng nâng cao).
 7. Phần đồng bộ bên dưới: bật **Auto sync**, kiểm tra mỗi **5** phút; thông báo thay đổi/xung đột tắt (bật nếu muốn thấy).
 8. Bấm **View your vault on GitHub** để chắc đã trỏ đúng repo → đóng Settings → bấm nút **Fit Sync** trên thanh bên trái.
@@ -109,8 +109,8 @@ Thấy widget đổi trạng thái là xong.
 
 | Gặp | Cách xử lý |
 |---|---|
-| Vẫn **Unauthenticated** sau khi dán | token copy thiếu ký tự / đã hết hạn / chọn sai Resource owner → tạo token mới, dán lại |
-| **Branch name** không có gì để chọn | repo chưa có nhánh → làm 5.1 bước 2, rồi bấm ↻ |
+| Vẫn **Unauthenticated** sau khi dán | chưa bấm **Authenticate user** (đầu trang) · nếu đã bấm mà báo *Authentication failed*: token thiếu ký tự / hết hạn / sai Resource owner → tạo token mới, dán lại |
+| **Branch name** không có gì để chọn | (1) chưa Authenticate → làm bước 2 · (2) repo chưa có nhánh → làm 5.1 bước 2 · (3) token không được cấp quyền repo này → GitHub sửa token, Repository access thêm `knowledge-base` · xong bấm ↻ |
 | Không thấy repo trong gợi ý | token chưa được cấp quyền cho repo đó → sửa token: Repository access → thêm `knowledge-base` |
 
 Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy thư mục `.obsidian`, nên token không lên GitHub.
