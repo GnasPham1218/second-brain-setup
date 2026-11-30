@@ -13,6 +13,24 @@ ChatGPT ─link share─▶ Codex/Claude ─AGENTS.md─▶ knowledge-base (Obsi
                                                      └─ EzImage ─▶ Cloudflare R2 (ảnh)
 ```
 
+## Các bước
+| Bước | Việc | |
+|---|---|---|
+| 1 | Tải bộ khung | bắt buộc |
+| 2–4 | Obsidian + Dataview | bắt buộc |
+| 5–6 | GitHub + Fit (đồng bộ chữ) | bắt buộc |
+| 7–8 | Học trên ChatGPT, Codex/Claude chép thành note | bắt buộc |
+| 9 | Điện thoại | tuỳ chọn |
+| 10–11 | Cloudflare R2 + EzImage (đồng bộ ảnh) | **tuỳ chọn** — cần thêm thẻ thanh toán |
+
+**Vì sao ảnh không để chung với chữ trên GitHub mà tách ra R2 (bước 10–11)?**
+- Không có R2: ảnh dán vào note được lưu thành file trong vault, rồi Fit đẩy lên GitHub cùng ghi chú.
+  Ảnh nặng hơn chữ rất nhiều → repo phình dần, mỗi lần đồng bộ (nhất là trên điện thoại) chậm dần; file trên 20 MB Fit không đẩy được.
+- Có R2: EzImage nén ảnh rồi tải lên Cloudflare R2, note chỉ giữ một dòng link → repo GitHub chỉ có chữ, nhẹ, đồng bộ nhanh;
+  ảnh mở được trên mọi máy qua link.
+- Đổi lại: phải đăng ký R2 và thêm thẻ (gói miễn phí 10 GB/tháng, không trừ tiền nếu không vượt), và link ảnh là **công khai**.
+- Mới bắt đầu, ít ảnh → cứ bỏ qua bước 10–11; khi ảnh nhiều lên thì làm sau cũng được.
+
 ## Cấu trúc
 ```
 codex-knowledge-base/                  ◀ thư mục làm việc, chỉ ở trên máy
@@ -54,14 +72,15 @@ Repo này chỉ là **bộ khung**. Thư mục làm việc của bạn không c�
    Mở sai thư mục thì Obsidian tạo thêm một `.obsidian` lạ và cài đặt Templates không khớp.
 3. **Settings → Core plugins**: kiểm tra **Templates** đang bật (thư mục template đã trỏ sẵn tới `99 - Templates`).
 
-## Bước 3 — Cài 3 plugin cộng đồng
+## Bước 3 — Cài 2 plugin cộng đồng: Dataview và Fit
 **Settings → Community plugins → Turn on community plugins → Browse**, tìm và **Install → Enable** lần lượt:
 
 | Plugin | Dùng để |
 |---|---|
 | **Dataview** | dashboard + chạy widget ChatGPT trong note |
-| **EzImage** | dán ảnh → tự nén → tải lên Cloudflare R2 |
 | **Fit** | đồng bộ vault với GitHub (máy tính + điện thoại, không cần cài git) |
+
+Plugin thứ ba, **EzImage** (đẩy ảnh lên Cloudflare R2), là tuỳ chọn — cài ở bước 11.
 
 ## Bước 4 — Cài đặt Dataview
 **Settings → Dataview**:
@@ -110,67 +129,17 @@ Thấy widget đổi trạng thái là xong.
 | Gặp | Cách xử lý |
 |---|---|
 | Vẫn **Unauthenticated** sau khi dán | chưa bấm **Authenticate user** (đầu trang) · nếu đã bấm mà báo *Authentication failed*: token thiếu ký tự / hết hạn / sai Resource owner → tạo token mới, dán lại |
-| **Branch name** không có gì để chọn | (1) chưa Authenticate → làm bước 2 · (2) repo chưa có nhánh → làm 5.1 bước 2 · (3) token không được cấp quyền repo này → GitHub sửa token, Repository access thêm `knowledge-base` · xong bấm ↻ |
+| **Branch name** không có gì để chọn | (1) chưa Authenticate → làm thao tác 2 ở trên · (2) repo chưa có nhánh → làm 5.1 bước 2 · (3) token không được cấp quyền repo này → GitHub sửa token, Repository access thêm `knowledge-base` · xong bấm ↻ |
 | Không thấy repo trong gợi ý | token chưa được cấp quyền cho repo đó → sửa token: Repository access → thêm `knowledge-base` |
 
 Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy thư mục `.obsidian`, nên token không lên GitHub.
 
-## Bước 7 — Cloudflare R2: đăng ký, bucket, key
-**7.1 Đăng ký R2 (chỉ làm một lần)**
-1. Cloudflare dashboard → **R2 object storage** → trang **Add R2 subscription to my account**.
-2. Thêm phương thức thanh toán (thẻ) → bấm **Add R2 subscription to my account**.
-   - Trang ghi **Total Due Now: $0.00**; chỉ bị tính tiền khi vượt mức miễn phí mỗi tháng
-     (10 GB lưu trữ, 1 triệu thao tác Class A, 10 triệu Class B — xem số mới nhất trên chính trang đó).
-   - Cloudflare có thể giữ tạm một khoản nhỏ trên thẻ để kiểm tra thẻ hợp lệ.
-   - Ảnh ghi chú sau khi nén thường chỉ vài trăm KB, dùng cá nhân rất khó chạm mức này. Thỉnh thoảng xem mục **Billing** cho chắc.
-3. Xong sẽ thấy trang **Activate R2 — Purchase complete**, bên phải là **Order summary: R2 $0 / month** (Due today $0/month)
-   → bấm **Continue to R2** để sang bước 7.2.
-
-> Không muốn thêm thẻ: bỏ qua bước 7–8; ảnh sẽ lưu thẳng trong vault và lên GitHub cùng ghi chú
-> (repo nặng dần, file lớn hơn 20 MB Fit không đẩy được).
-
-**7.2 Tạo bucket**
-**R2 object storage → Create bucket** → Bucket name `knowledge-images` → để mặc định phần còn lại → **Create bucket**.
-
-**7.3 Bật link công khai**
-Vào bucket → **Settings → Public Development URL → Enable** → gõ `allow` → **Allow** → copy link `https://pub-….r2.dev`.
-(Link `r2.dev` bị giới hạn tốc độ, đủ cho dùng cá nhân; dùng lâu dài có thể gắn domain riêng.)
-
-**7.4 Tạo API token**
-R2 **Overview** → **Account Details → API Tokens → Manage → Create Account API token**:
-| Ô | Chọn |
-|---|---|
-| Token name | `obsidian-ezimage` |
-| Permissions | **Object Read & Write** |
-| Specify bucket(s) | chỉ `knowledge-images` |
-
-**Create** → copy 3 thứ: **Access Key ID**, **Secret Access Key** (chỉ hiện **1 lần**), **Account ID** (ở trang Overview).
-
-## Bước 8 — Cài đặt EzImage
-**Settings → EzImage**:
-| Mục | Giá trị |
-|---|---|
-| Provider | **R2** |
-| Account ID / Access Key ID / Secret Access Key | ở bước 7 |
-| Bucket name | `knowledge-images` |
-| Public URL | link `r2.dev` ở bước 7 |
-| Path template | `{yyyy}/{MM}/{timestamp}-{random}.{ext}` |
-| Markdown image template | `![]({{url}})` |
-| Compress | bật · bỏ qua `gif` |
-| Max width / Quality | `1920` / `90` |
-| Max file size | `20` MB |
-| Strip EXIF | bật |
-| Save locally by default | tắt |
-
-Kiểm tra: chụp màn hình → **Ctrl+V** vào một note → thấy link `![](https://pub-….r2.dev/2026/…)` và ảnh hiện ra.
-⚠ Link R2 công khai: không dán ảnh nhạy cảm.
-
-## Bước 9 — Học trên ChatGPT
+## Bước 7 — Học trên ChatGPT
 1. Lộ trình: dán `prompts/01-lo-trinh.md` → lưu kết quả vào `roadmaps/<Môn>-Roadmap.md`.
 2. Mỗi bài: dán `prompts/02-bai-hoc.md` ở đầu chat. Chỗ khó thì nhờ: *"vẽ minh họa tương tác cho phần này"* — ChatGPT trả về widget bấm được.
 3. Học xong bài: **Share → Copy link** cuộc chat.
 
-## Bước 10 — Codex / Claude chép thành note (kèm minh họa)
+## Bước 8 — Codex / Claude chép thành note (kèm minh họa)
 Mở **thư mục gốc** `codex-knowledge-base` bằng Codex (tự đọc `AGENTS.md`) hoặc Claude Code (đọc `CLAUDE.md` → `@AGENTS.md`):
 1. *"Đây là link share ChatGPT bài …: <link>. Xuất full transcript và các widget theo AGENTS.md."*
    → `transcripts/…md` + các widget thêm vào `_scripts/sims.json`.
@@ -193,11 +162,63 @@ Mở **thư mục gốc** `codex-knowledge-base` bằng Codex (tự đọc `AGEN
    ```
 Câu lệnh đầy đủ: `prompts/03-tong-hop.md`.
 
-## Bước 11 — Điện thoại
+## Bước 9 — Điện thoại
 Cài Obsidian → tạo vault **trống** → bật community plugins → cài **Fit** →
-dán token, chọn `knowledge-base` / `main` → **Fit Sync**. Ảnh đã nằm trên R2 nên hiện ngay.
+dán token → **Authenticate user** → chọn `knowledge-base` / `main` → **Fit Sync**. Nếu đã làm bước 10–11, ảnh nằm trên R2 nên hiện ngay.
 Fit không đồng bộ `.obsidian`, nên trên điện thoại phải tự cài lại: **Dataview** (bật Enable JavaScript Queries để xem widget),
-**EzImage** (điền lại key) nếu muốn dán ảnh từ điện thoại, và bật core plugin **Templates** trỏ tới `Programming/Git/99 - Templates`.
+**EzImage** (điền lại key, nếu đã làm bước 10–11) để dán ảnh từ điện thoại, và bật core plugin **Templates** trỏ tới `Programming/Git/99 - Templates`.
+
+## Bước 10 — (Tuỳ chọn) Cloudflare R2: đăng ký, bucket, key
+Để ảnh không làm repo GitHub nặng dần — xem lý do ở mục [Các bước](#các-bước). Không làm bước 10–11 thì ảnh lưu trong vault như bình thường.
+
+**10.1 Đăng ký R2 (chỉ làm một lần)**
+1. Cloudflare dashboard → **R2 object storage** → trang **Add R2 subscription to my account**.
+2. Thêm phương thức thanh toán (thẻ) → bấm **Add R2 subscription to my account**.
+   - Trang ghi **Total Due Now: $0.00**; chỉ bị tính tiền khi vượt mức miễn phí mỗi tháng
+     (10 GB lưu trữ, 1 triệu thao tác Class A, 10 triệu Class B — xem số mới nhất trên chính trang đó).
+   - Cloudflare có thể giữ tạm một khoản nhỏ trên thẻ để kiểm tra thẻ hợp lệ.
+   - Ảnh ghi chú sau khi nén thường chỉ vài trăm KB, dùng cá nhân rất khó chạm mức này. Thỉnh thoảng xem mục **Billing** cho chắc.
+3. Xong sẽ thấy trang **Activate R2 — Purchase complete**, bên phải là **Order summary: R2 $0 / month** (Due today $0/month)
+   → bấm **Continue to R2** để sang bước 10.2.
+
+**10.2 Tạo bucket**
+**R2 object storage → Create bucket** → Bucket name `knowledge-images` → để mặc định phần còn lại → **Create bucket**.
+
+**10.3 Bật link công khai**
+Vào bucket → **Settings → Public Development URL → Enable** → gõ `allow` → **Allow** → copy link `https://pub-….r2.dev`.
+(Link `r2.dev` bị giới hạn tốc độ, đủ cho dùng cá nhân; dùng lâu dài có thể gắn domain riêng.)
+
+**10.4 Tạo API token**
+R2 **Overview** → **Account Details → API Tokens → Manage → Create Account API token**:
+| Ô | Chọn |
+|---|---|
+| Token name | `obsidian-ezimage` |
+| Permissions | **Object Read & Write** |
+| Specify bucket(s) | chỉ `knowledge-images` |
+
+**Create** → copy 3 thứ: **Access Key ID**, **Secret Access Key** (chỉ hiện **1 lần**), **Account ID** (ở trang Overview).
+
+## Bước 11 — (Tuỳ chọn) Cài và cài đặt EzImage
+1. **Settings → Community plugins → Browse** → tìm **EzImage** → **Install → Enable**.
+2. **Settings → EzImage**, điền:
+
+| Mục | Giá trị |
+|---|---|
+| Provider | **R2** |
+| Account ID / Access Key ID / Secret Access Key | ở bước 10 |
+| Bucket name | `knowledge-images` |
+| Public URL | link `r2.dev` ở bước 10 |
+| Path template | `{yyyy}/{MM}/{timestamp}-{random}.{ext}` |
+| Markdown image template | `![]({{url}})` |
+| Compress | bật · bỏ qua `gif` |
+| Max width / Quality | `1920` / `90` |
+| Max file size | `20` MB |
+| Strip EXIF | bật |
+| Save locally by default | tắt |
+
+Kiểm tra: chụp màn hình → **Ctrl+V** vào một note → thấy link `![](https://pub-….r2.dev/2026/…)` và ảnh hiện ra.
+⚠ Link R2 công khai: không dán ảnh nhạy cảm.
+
 
 ## Bảo mật
 | Thứ | Nằm ở | Quy tắc |
