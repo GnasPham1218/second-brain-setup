@@ -75,25 +75,44 @@ Kiểm tra: mở `Programming/Git/00 - Dashboard/Example - ChatGPT Widget.md` �
 Thấy widget đổi trạng thái là xong.
 
 ## Bước 5 — GitHub: repo + token
-1. GitHub → **New repository** → tên `knowledge-base` → **Private** → để trống (không README) → **Create**.
-2. Ảnh đại diện → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
-   - Expiration: đặt hạn (vd 90 ngày).
-   - Repository access: **Only select repositories** → `knowledge-base`.
-   - Repository permissions → **Contents: Read and write** (Fit chỉ cần quyền này).
-   - **Generate token** → copy.
+**5.1 Tạo repo (phải có sẵn nhánh `main`)**
+1. GitHub → **New repository** → Repository name `knowledge-base` → **Private**.
+2. Tích **Add a README file** → **Create repository**.
+   Bắt buộc: repo rỗng hoàn toàn thì chưa có nhánh nào, Fit sẽ không chọn được `main`.
+   Lỡ tạo repo rỗng: trên trang repo bấm **creating a new file** (hoặc **Add file → Create new file**) → tên `README.md` → **Commit changes**.
+
+**5.2 Tạo token**
+Ảnh đại diện → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
+| Ô | Chọn |
+|---|---|
+| Token name | `obsidian-fit` |
+| Expiration | vd 90 ngày (hết hạn thì tạo token mới, dán lại vào Fit) |
+| Resource owner | **tài khoản đang chứa repo** `knowledge-base` |
+| Repository access | **Only select repositories** → `knowledge-base` |
+| Permissions → Repository permissions → **Contents** | **Read and write** (Metadata: Read-only tự bật theo) |
+
+**Generate token** → copy ngay (chuỗi bắt đầu bằng `github_pat_`, chỉ hiện một lần).
 
 ## Bước 6 — Cài đặt Fit
-**Settings → Fit**:
-| Mục | Giá trị |
-|---|---|
-| GitHub personal access token | dán token ở bước 5 → xác thực (tên tài khoản tự hiện) |
-| Repository | `knowledge-base` |
-| Branch | `main` |
-| Auto sync | **on** |
-| Check every X minutes | `5` |
-| Notify changes / conflicts | tắt (bật nếu muốn thấy thông báo) |
+**Settings → Fit** (cuối danh sách Community plugins), làm từ trên xuống:
 
-Bấm nút **Fit Sync** trên thanh bên trái → mở repo trên GitHub, thấy thư mục `Programming/` là xong.
+1. **Github personal access token**: dán token → bấm ra ngoài ô (hoặc Enter).
+   Ô trạng thái trên cùng phải đổi từ **Unauthenticated** sang tên tài khoản GitHub của bạn.
+2. **Repository info**: bấm nút **↻** (làm mới) bên phải để Fit tải danh sách repo và nhánh.
+3. **Repository owner**: tên tài khoản GitHub (tự gợi ý sau khi xác thực, hoặc gõ tay).
+4. **Repository name**: `knowledge-base`.
+5. **Branch name**: bấm ↻ lần nữa nếu trống → chọn **`main`**.
+6. **Encryption password**: để trống (tính năng nâng cao).
+7. Phần đồng bộ bên dưới: bật **Auto sync**, kiểm tra mỗi **5** phút; thông báo thay đổi/xung đột tắt (bật nếu muốn thấy).
+8. Bấm **View your vault on GitHub** để chắc đã trỏ đúng repo → đóng Settings → bấm nút **Fit Sync** trên thanh bên trái.
+   Mở lại repo trên GitHub, thấy thư mục `Programming/` là xong. (File `README.md` của repo cũng được kéo về vault — giữ hoặc xoá đều được.)
+
+| Gặp | Cách xử lý |
+|---|---|
+| Vẫn **Unauthenticated** sau khi dán | token copy thiếu ký tự / đã hết hạn / chọn sai Resource owner → tạo token mới, dán lại |
+| **Branch name** không có gì để chọn | repo chưa có nhánh → làm 5.1 bước 2, rồi bấm ↻ |
+| Không thấy repo trong gợi ý | token chưa được cấp quyền cho repo đó → sửa token: Repository access → thêm `knowledge-base` |
+
 Fit đang beta — sao lưu vault trước lần sync đầu. Fit không đẩy thư mục `.obsidian`, nên token không lên GitHub.
 
 ## Bước 7 — Cloudflare R2: bucket + key
